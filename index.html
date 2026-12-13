@@ -110,8 +110,8 @@
 
     <section class="section theater" id="theater">
       <div class="section-heading inverse">
-        <div><p class="kicker">Common operating picture</p><h2>Theater map</h2></div>
-        <p>Select a location to preview how intelligence, forces, and decision prompts can attach to the map.</p>
+        <div><p class="kicker">Common operating picture</p><h2>Global theater map</h2></div>
+        <p>Select a location on the world map to preview how intelligence, forces, and decision prompts can attach to real geography.</p>
       </div>
 
       <div class="map-shell">
@@ -126,26 +126,43 @@
 
         <div class="map-layout">
           <div class="map-board" id="map-board" data-layer="political">
-            <svg viewBox="0 0 900 520" role="img" aria-labelledby="map-title map-desc">
-              <title id="map-title">Abstract theater map</title>
-              <desc id="map-desc">A fictional region with six selectable strategic locations.</desc>
+            <svg viewBox="0 0 1000 500" role="img" aria-labelledby="map-title map-desc" preserveAspectRatio="xMidYMid meet">
+              <title id="map-title">World theater map</title>
+              <desc id="map-desc">A simplified political world map with six selectable strategic locations across Europe, Asia, and the Indo-Pacific.</desc>
               <defs>
-                <pattern id="small-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 L 0 0 0 30" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1"/></pattern>
+                <pattern id="small-grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1"/></pattern>
+                <filter id="map-glow"><feGaussianBlur stdDeviation="7"/></filter>
               </defs>
-              <rect width="900" height="520" fill="url(#small-grid)"/>
-              <path class="land land-a" d="M34 94 116 36l102 22 59 76 96 23 27 85-43 73-117 29-46 85-102 28-62-79 27-104-38-84z"/>
-              <path class="land land-b" d="m483 50 119 24 72 66 142 17 51 91-37 86-103 16-64 111-124-14-42-89-80-72 31-83-35-81z"/>
-              <path class="border" d="M405 5c-17 88 38 130 9 202-35 87 32 160-2 308"/>
-              <path class="sea-route" d="M105 471C251 377 325 436 447 359s193-173 347-136"/>
-              <path class="air-route" d="M175 180q294-210 526 71"/>
-              <g class="map-labels" aria-hidden="true"><text x="115" y="117">NORTHERN ARC</text><text x="550" y="107">EASTERN BASIN</text><text x="365" y="493">STRAIT OF MERIDIAN</text></g>
+              <rect width="1000" height="500" fill="url(#small-grid)"/>
+              <g class="world-land">
+                <path d="M24 108 58 78 92 65 125 46 184 39 230 53 265 79 273 111 250 127 238 155 210 166 195 197 166 219 136 211 117 184 88 177 66 151 36 143Z"/>
+                <path d="M201 208 242 214 276 241 292 281 318 306 331 344 320 383 298 422 278 461 257 440 249 400 230 363 218 324 193 286 178 246Z"/>
+                <path d="M315 57 347 41 389 50 404 80 390 112 365 132 333 112 310 82Z"/>
+                <path d="M452 143 474 121 508 116 535 127 553 149 543 174 515 182 492 170 469 180 448 164Z"/>
+                <path d="M477 184 523 177 562 196 587 229 601 271 585 304 570 351 540 405 513 389 499 344 477 306 456 269 449 223Z"/>
+                <path d="M526 117 568 91 626 79 686 86 735 73 794 89 847 103 898 127 951 143 966 174 938 194 901 190 873 214 838 218 817 243 783 254 757 236 729 244 704 224 672 219 651 195 616 188 590 168 555 160Z"/>
+                <path d="M596 193 630 204 648 233 633 266 608 251 589 222Z"/>
+                <path d="M690 222 724 232 747 261 735 291 712 271 694 248Z"/>
+                <path d="M792 323 835 305 882 316 922 347 912 389 879 415 829 411 798 382 775 353Z"/>
+                <path d="M952 391 969 401 962 425 946 417Z"/>
+                <path d="M431 139 441 130 450 145 443 163 432 158Z"/>
+                <path d="M932 194 944 181 951 204 942 230 930 218Z"/>
+                <path class="antarctica" d="M0 464 74 451 152 458 222 448 306 462 385 453 465 466 548 452 633 461 715 450 797 463 879 449 952 458 1000 451 1000 500 0 500Z"/>
+              </g>
+              <g class="geo-labels" aria-hidden="true">
+                <text x="118" y="139">NORTH AMERICA</text><text x="235" y="321">SOUTH AMERICA</text><text x="474" y="155">EUROPE</text><text x="497" y="276">AFRICA</text><text x="705" y="151">ASIA</text><text x="817" y="361">AUSTRALIA</text>
+                <text x="14" y="260">180°W</text><text x="486" y="260">0°</text><text x="943" y="260">180°E</text><text x="502" y="23">80°N</text><text x="502" y="488">80°S</text>
+              </g>
+              <path class="route-glow" d="M485 140Q620 48 780 225T886 337"/>
+              <path class="air-route" d="M485 140Q620 48 780 225T886 337"/>
+              <path class="sea-route" d="M483 193C550 197 574 226 634 243S731 286 792 337"/>
             </svg>
-            <button class="map-point atlas" style="--x:20%;--y:34%" data-name="Northwatch" data-type="Early-warning station" data-note="Radar coverage is intermittent after an unexplained outage." aria-label="Northwatch, early-warning station"><i></i><span>Northwatch</span></button>
-            <button class="map-point atlas" style="--x:34%;--y:67%" data-name="Port Meridian" data-type="Joint logistics hub" data-note="Primary reinforcement route and a visible signal of commitment." aria-label="Port Meridian, joint logistics hub"><i></i><span>Port Meridian</span></button>
-            <button class="map-point unknown" style="--x:48%;--y:45%" data-name="Grey Corridor" data-type="Disputed transit zone" data-note="Reports conflict on which forces crossed the boundary first." aria-label="Grey Corridor, disputed transit zone"><i></i><span>Grey Corridor</span></button>
-            <button class="map-point rival" style="--x:67%;--y:31%" data-name="Vektor Command" data-type="Regional headquarters" data-note="Communications volume has doubled in the last six hours." aria-label="Vektor Command, regional headquarters"><i></i><span>Vektor Command</span></button>
-            <button class="map-point rival" style="--x:76%;--y:64%" data-name="Site K-12" data-type="Strategic facility" data-note="Imagery indicates new activity; purpose remains unconfirmed." aria-label="Site K-12, strategic facility"><i></i><span>Site K-12</span></button>
-            <button class="map-point unknown" style="--x:57%;--y:78%" data-name="Meridian Strait" data-type="Maritime chokepoint" data-note="Commercial traffic is rerouting away from the exercise area." aria-label="Meridian Strait, maritime chokepoint"><i></i><span>Meridian Strait</span></button>
+            <button class="map-point atlas" style="--x:47%;--y:25%" data-name="Northwatch" data-type="North Atlantic early-warning station" data-note="Radar coverage over the Greenland–Iceland–United Kingdom gap is intermittent after an unexplained outage." aria-label="Northwatch, North Atlantic early-warning station"><i></i><span>Northwatch</span></button>
+            <button class="map-point atlas" style="--x:50%;--y:38%" data-name="Port Meridian" data-type="Western European logistics hub" data-note="Primary reinforcement route into Europe and a visible signal of coalition commitment." aria-label="Port Meridian, Western European logistics hub"><i></i><span>Port Meridian</span></button>
+            <button class="map-point unknown" style="--x:58%;--y:48%" data-name="Grey Corridor" data-type="Eastern Mediterranean transit zone" data-note="Reports conflict on which forces crossed the regional boundary first." aria-label="Grey Corridor, Eastern Mediterranean transit zone"><i></i><span>Grey Corridor</span></button>
+            <button class="map-point rival" style="--x:58%;--y:30%" data-name="Vektor Command" data-type="Eurasian regional headquarters" data-note="Communications volume across the western military district has doubled in the last six hours." aria-label="Vektor Command, Eurasian regional headquarters"><i></i><span>Vektor Command</span></button>
+            <button class="map-point rival" style="--x:68%;--y:42%" data-name="Site K-12" data-type="Central Asian strategic facility" data-note="Imagery indicates new activity at a remote inland facility; its purpose remains unconfirmed." aria-label="Site K-12, Central Asian strategic facility"><i></i><span>Site K-12</span></button>
+            <button class="map-point unknown" style="--x:78%;--y:61%" data-name="Meridian Strait" data-type="Southeast Asian maritime chokepoint" data-note="Commercial traffic is rerouting away from the approaches to the strait." aria-label="Meridian Strait, Southeast Asian maritime chokepoint"><i></i><span>Meridian Strait</span></button>
           </div>
 
           <aside class="intel-panel" aria-live="polite">
