@@ -25,12 +25,95 @@ clockToggle.addEventListener('click', () => {
 });
 
 const mapBoard = document.querySelector('#map-board');
-const layerButtons = document.querySelectorAll('[data-layer]');
+const mapStage = document.querySelector('#map-stage');
+const layerButtons = document.querySelectorAll('.map-toolbar [data-layer]');
 layerButtons.forEach((button) => button.addEventListener('click', () => {
   layerButtons.forEach((item) => item.classList.remove('active'));
   button.classList.add('active');
   mapBoard.dataset.layer = button.dataset.layer;
 }));
+
+const zoomIn = document.querySelector('#map-zoom-in');
+const zoomOut = document.querySelector('#map-zoom-out');
+const zoomReset = document.querySelector('#map-reset');
+const zoomLevel = document.querySelector('#map-zoom-level');
+const mapView = { scale: 1, x: 0, y: 0 };
+const minZoom = 1;
+const maxZoom = 4;
+let dragState = null;
+
+function clampMapPosition() {
+  const width = mapBoard.clientWidth;
+  const height = mapBoard.clientHeight;
+  mapView.x = Math.min(0, Math.max(width - (width * mapView.scale), mapView.x));
+  mapView.y = Math.min(0, Math.max(height - (height * mapView.scale), mapView.y));
+}
+
+function renderMapView() {
+  clampMapPosition();
+  mapStage.style.transform = `translate(${mapView.x}px, ${mapView.y}px) scale(${mapView.scale})`;
+  zoomLevel.value = `${Math.round(mapView.scale * 100)}%`;
+  zoomIn.disabled = mapView.scale >= maxZoom;
+  zoomOut.disabled = mapView.scale <= minZoom;
+  mapBoard.classList.toggle('zoomed', mapView.scale > minZoom);
+}
+
+function setMapZoom(nextScale, originX = mapBoard.clientWidth / 2, originY = mapBoard.clientHeight / 2) {
+  const scale = Math.min(maxZoom, Math.max(minZoom, nextScale));
+  const ratio = scale / mapView.scale;
+  mapView.x = originX - ((originX - mapView.x) * ratio);
+  mapView.y = originY - ((originY - mapView.y) * ratio);
+  mapView.scale = scale;
+  renderMapView();
+}
+
+function resetMapView() {
+  mapView.scale = 1;
+  mapView.x = 0;
+  mapView.y = 0;
+  renderMapView();
+}
+
+zoomIn.addEventListener('click', () => setMapZoom(mapView.scale * 1.4));
+zoomOut.addEventListener('click', () => setMapZoom(mapView.scale / 1.4));
+zoomReset.addEventListener('click', resetMapView);
+
+mapBoard.addEventListener('wheel', (event) => {
+  event.preventDefault();
+  const rect = mapBoard.getBoundingClientRect();
+  const factor = event.deltaY < 0 ? 1.2 : 1 / 1.2;
+  setMapZoom(mapView.scale * factor, event.clientX - rect.left, event.clientY - rect.top);
+}, { passive: false });
+
+mapBoard.addEventListener('dblclick', (event) => {
+  if (event.target.closest('.map-controls, .map-point')) return;
+  const rect = mapBoard.getBoundingClientRect();
+  setMapZoom(mapView.scale * 1.5, event.clientX - rect.left, event.clientY - rect.top);
+});
+
+mapBoard.addEventListener('pointerdown', (event) => {
+  if (mapView.scale === 1 || event.target.closest('.map-controls, .map-point')) return;
+  mapBoard.setPointerCapture(event.pointerId);
+  dragState = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, mapX: mapView.x, mapY: mapView.y };
+  mapBoard.classList.add('dragging');
+});
+
+mapBoard.addEventListener('pointermove', (event) => {
+  if (!dragState || dragState.pointerId !== event.pointerId) return;
+  mapView.x = dragState.mapX + event.clientX - dragState.startX;
+  mapView.y = dragState.mapY + event.clientY - dragState.startY;
+  renderMapView();
+});
+
+function stopMapDrag(event) {
+  if (!dragState || dragState.pointerId !== event.pointerId) return;
+  dragState = null;
+  mapBoard.classList.remove('dragging');
+}
+mapBoard.addEventListener('pointerup', stopMapDrag);
+mapBoard.addEventListener('pointercancel', stopMapDrag);
+window.addEventListener('resize', resetMapView);
+renderMapView();
 
 const reports = ['Moderate', 'High', 'Low'];
 let reportIndex = 0;
@@ -40,6 +123,12 @@ document.querySelector('#intel-cycle').addEventListener('click', () => {
 });
 
 document.querySelectorAll('.map-point').forEach((point) => point.addEventListener('click', () => {
+  document.querySelectorAll('.map-point').forEach((item) => {
+    item.classList.remove('active');
+    item.setAttribute('aria-pressed', 'false');
+  });
+  point.classList.add('active');
+  point.setAttribute('aria-pressed', 'true');
   document.querySelector('#intel-name').textContent = point.dataset.name;
   document.querySelector('#intel-type').textContent = point.dataset.type;
   document.querySelector('#intel-note').textContent = point.dataset.note;

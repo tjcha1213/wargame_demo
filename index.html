@@ -126,6 +126,7 @@
 
         <div class="map-layout">
           <div class="map-board" id="map-board" data-layer="political">
+            <div class="map-stage" id="map-stage">
             <svg viewBox="0 0 1000 500" role="img" aria-labelledby="map-title map-desc" preserveAspectRatio="xMidYMid meet">
               <title id="map-title">World theater map</title>
               <desc id="map-desc">A simplified political world map with six selectable strategic locations across Europe, Asia, and the Indo-Pacific.</desc>
@@ -159,10 +160,18 @@
             </svg>
             <button class="map-point atlas" style="--x:47%;--y:25%" data-name="Northwatch" data-type="North Atlantic early-warning station" data-note="Radar coverage over the Greenland–Iceland–United Kingdom gap is intermittent after an unexplained outage." aria-label="Northwatch, North Atlantic early-warning station"><i></i><span>Northwatch</span></button>
             <button class="map-point atlas" style="--x:50%;--y:38%" data-name="Port Meridian" data-type="Western European logistics hub" data-note="Primary reinforcement route into Europe and a visible signal of coalition commitment." aria-label="Port Meridian, Western European logistics hub"><i></i><span>Port Meridian</span></button>
-            <button class="map-point unknown" style="--x:58%;--y:48%" data-name="Grey Corridor" data-type="Eastern Mediterranean transit zone" data-note="Reports conflict on which forces crossed the regional boundary first." aria-label="Grey Corridor, Eastern Mediterranean transit zone"><i></i><span>Grey Corridor</span></button>
+            <button class="map-point unknown active" style="--x:58%;--y:48%" data-name="Grey Corridor" data-type="Eastern Mediterranean transit zone" data-note="Reports conflict on which forces crossed the regional boundary first." aria-label="Grey Corridor, Eastern Mediterranean transit zone" aria-pressed="true"><i></i><span>Grey Corridor</span></button>
             <button class="map-point rival" style="--x:58%;--y:30%" data-name="Vektor Command" data-type="Eurasian regional headquarters" data-note="Communications volume across the western military district has doubled in the last six hours." aria-label="Vektor Command, Eurasian regional headquarters"><i></i><span>Vektor Command</span></button>
             <button class="map-point rival" style="--x:68%;--y:42%" data-name="Site K-12" data-type="Central Asian strategic facility" data-note="Imagery indicates new activity at a remote inland facility; its purpose remains unconfirmed." aria-label="Site K-12, Central Asian strategic facility"><i></i><span>Site K-12</span></button>
             <button class="map-point unknown" style="--x:78%;--y:61%" data-name="Meridian Strait" data-type="Southeast Asian maritime chokepoint" data-note="Commercial traffic is rerouting away from the approaches to the strait." aria-label="Meridian Strait, Southeast Asian maritime chokepoint"><i></i><span>Meridian Strait</span></button>
+            </div>
+            <div class="map-controls" role="group" aria-label="Map zoom controls">
+              <button type="button" id="map-zoom-in" aria-label="Zoom in">+</button>
+              <output id="map-zoom-level" aria-live="polite">100%</output>
+              <button type="button" id="map-zoom-out" aria-label="Zoom out">−</button>
+              <button class="map-reset" type="button" id="map-reset">Reset</button>
+            </div>
+            <p class="map-instructions" id="map-instructions">Scroll or double-click to zoom · drag to pan</p>
           </div>
 
           <aside class="intel-panel" aria-live="polite">
