@@ -24,6 +24,81 @@ clockToggle.addEventListener('click', () => {
   clockToggle.textContent = 'Pause exercise clock';
 });
 
+const hotlineArtifact = document.querySelector('#hotline-artifact');
+const hotlinePhone = document.querySelector('#hotline-phone');
+const hotlineAction = document.querySelector('#hotline-action');
+const hotlineStatusText = document.querySelector('#hotline-status-text');
+const hotlineTranscript = document.querySelector('#hotline-transcript');
+const hotlineResponses = [...document.querySelectorAll('[data-hotline-response]')];
+let hotlineConnected = false;
+let hotlineSession = 0;
+
+function formatHotlineTime() {
+  const h = String(Math.floor(clockSeconds / 3600)).padStart(2, '0');
+  const m = String(Math.floor((clockSeconds % 3600) / 60)).padStart(2, '0');
+  const s = String(clockSeconds % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+
+function appendHotlineMessage(type, message) {
+  const line = document.createElement('p');
+  line.className = `${type}-message`;
+  const time = document.createElement('time');
+  time.textContent = formatHotlineTime();
+  const copy = document.createElement('span');
+  copy.textContent = message;
+  line.append(time, copy);
+  hotlineTranscript.append(line);
+  hotlineTranscript.scrollTop = hotlineTranscript.scrollHeight;
+}
+
+function setHotlineConnection(connected) {
+  hotlineConnected = connected;
+  hotlineSession += 1;
+  const session = hotlineSession;
+  hotlineArtifact.dataset.state = connected ? 'connected' : 'standby';
+  hotlinePhone.setAttribute('aria-pressed', String(connected));
+  hotlinePhone.setAttribute('aria-label', connected ? 'Hang up secure hotline receiver' : 'Lift secure hotline receiver');
+  hotlineAction.textContent = connected ? 'Hang up receiver' : 'Lift receiver';
+  hotlineStatusText.textContent = connected ? 'Secure line open' : 'Standby';
+  hotlineResponses.forEach((button) => { button.disabled = !connected; });
+
+  if (!connected) {
+    appendHotlineMessage('system', 'Receiver seated. Secure channel closed.');
+    return;
+  }
+
+  appendHotlineMessage('system', 'Receiver lifted. Cipher handshake accepted. Recording enabled.');
+  window.setTimeout(() => {
+    if (!hotlineConnected || session !== hotlineSession) return;
+    appendHotlineMessage('incoming', 'CONTROL: Confirm receipt. A delegation has requested an immediate private channel before the next decision window.');
+  }, 500);
+}
+
+function toggleHotline() {
+  setHotlineConnection(!hotlineConnected);
+}
+
+hotlinePhone.addEventListener('click', toggleHotline);
+hotlineAction.addEventListener('click', toggleHotline);
+
+const hotlineReplyCopy = {
+  acknowledge: ['YOU: Message received. Maintain the secure channel.', 'CONTROL: Receipt confirmed. Further instructions will follow in the next decision window.'],
+  verify: ['YOU: Authenticate the source and repeat the request.', 'CONTROL: Authentication valid. Request originated with the exercise diplomatic cell.'],
+  hold: ['YOU: Hold the line while the command group confers.', 'CONTROL: Line held. The decision clock continues to run.']
+};
+
+hotlineResponses.forEach((button) => button.addEventListener('click', () => {
+  if (!hotlineConnected) return;
+  const session = hotlineSession;
+  const [outgoing, incoming] = hotlineReplyCopy[button.dataset.hotlineResponse];
+  appendHotlineMessage('outgoing', outgoing);
+  window.setTimeout(() => {
+    if (!hotlineConnected || session !== hotlineSession) return;
+    appendHotlineMessage('incoming', incoming);
+  }, 450);
+}));
+
 const mapBoard = document.querySelector('#map-board');
 const mapStage = document.querySelector('#map-stage');
 const layerButtons = document.querySelectorAll('.map-toolbar [data-layer]');

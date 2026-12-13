@@ -19,6 +19,7 @@
     </a>
     <nav aria-label="Primary navigation">
       <a href="#briefing">Briefing</a>
+      <a href="#artifact">Hotline</a>
       <a href="#theater">Theater</a>
       <a href="#cells">Command Cells</a>
       <a href="#turns">Turn Cycle</a>
@@ -105,6 +106,47 @@
             <cite>Exercise-control maxim</cite>
           </article>
         </aside>
+      </div>
+    </section>
+
+    <section class="section artifact" id="artifact">
+      <div class="section-heading inverse">
+        <div><p class="kicker">Interactive war-room artifact</p><h2>The secure hotline</h2></div>
+        <p>Lift the receiver to open a simulated command channel, review an incoming communication, and record a response in the exercise log.</p>
+      </div>
+
+      <div class="artifact-shell" id="hotline-artifact" data-state="standby">
+        <div class="artifact-display">
+          <div class="artifact-plaque"><span>Property of exercise control</span><strong>Direct Communications Unit 7</strong></div>
+          <div class="hotline-object" aria-hidden="true">
+            <div class="handset"><i></i><b></b><i></i></div>
+            <div class="phone-cradle"><span class="rotary-ring">● ● ● ● ● ● ● ●</span><strong>SECURE</strong><small>LINE 01</small></div>
+            <div class="phone-cord"></div>
+          </div>
+          <button class="artifact-hit-area" id="hotline-phone" type="button" aria-label="Lift secure hotline receiver" aria-pressed="false"></button>
+          <div class="line-indicators" aria-label="Hotline status indicators">
+            <span><i class="indicator-lamp line-lamp"></i>Line</span>
+            <span><i class="indicator-lamp cipher-lamp"></i>Cipher</span>
+            <span><i class="indicator-lamp record-lamp"></i>Record</span>
+          </div>
+        </div>
+
+        <div class="hotline-console">
+          <header>
+            <div><p class="kicker">Communications log</p><h3>Channel One</h3></div>
+            <span class="line-status" id="hotline-status"><i></i><b id="hotline-status-text">Standby</b></span>
+          </header>
+          <div class="hotline-transcript" id="hotline-transcript" aria-live="polite" aria-label="Secure hotline transcript">
+            <p class="system-message"><time>00:00:00</time><span>Receiver seated. Secure channel inactive.</span></p>
+          </div>
+          <div class="hotline-responses" aria-label="Hotline response options">
+            <button type="button" data-hotline-response="acknowledge" disabled>Acknowledge</button>
+            <button type="button" data-hotline-response="verify" disabled>Request verification</button>
+            <button type="button" data-hotline-response="hold" disabled>Hold the line</button>
+          </div>
+          <button class="button primary hotline-action" id="hotline-action" type="button">Lift receiver</button>
+          <p class="artifact-note">Simulated classroom communication · No external connection</p>
+        </div>
       </div>
     </section>
 
