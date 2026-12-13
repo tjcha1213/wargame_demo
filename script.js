@@ -117,6 +117,9 @@ layerButtons.forEach((button) => button.addEventListener('click', () => {
   layerButtons.forEach((item) => item.classList.remove('active'));
   button.classList.add('active');
   mapBoard.dataset.layer = button.dataset.layer;
+  if (button.dataset.layer === 'political') resetMapView();
+  if (button.dataset.layer === 'military') focusMapOn(25, 45, 2.2);
+  if (button.dataset.layer === 'signals') focusMapOn(40, 35, 1.6);
 }));
 
 const zoomIn = document.querySelector('#map-zoom-in');
@@ -138,10 +141,21 @@ function clampMapPosition() {
 function renderMapView() {
   clampMapPosition();
   mapStage.style.transform = `translate(${mapView.x}px, ${mapView.y}px) scale(${mapView.scale})`;
+  mapStage.style.setProperty('--map-inverse-scale', 1 / mapView.scale);
   zoomLevel.value = `${Math.round(mapView.scale * 100)}%`;
   zoomIn.disabled = mapView.scale >= maxZoom;
   zoomOut.disabled = mapView.scale <= minZoom;
   mapBoard.classList.toggle('zoomed', mapView.scale > minZoom);
+}
+
+function focusMapOn(longitude, latitude, scale) {
+  const position = projectMapPoint(longitude, latitude);
+  const width = mapBoard.clientWidth;
+  const height = mapBoard.clientHeight;
+  mapView.scale = Math.min(maxZoom, Math.max(minZoom, scale));
+  mapView.x = (width / 2) - ((position.x / 100) * width * mapView.scale);
+  mapView.y = (height / 2) - ((position.y / 100) * height * mapView.scale);
+  renderMapView();
 }
 
 function setMapZoom(nextScale, originX = mapBoard.clientWidth / 2, originY = mapBoard.clientHeight / 2) {
