@@ -101,6 +101,17 @@ hotlineResponses.forEach((button) => button.addEventListener('click', () => {
 
 const mapBoard = document.querySelector('#map-board');
 const mapStage = document.querySelector('#map-stage');
+const mapPoints = [...document.querySelectorAll('.map-point')];
+const mapCoordinates = document.querySelector('#map-coordinates');
+const projectMapPoint = (longitude, latitude) => ({
+  x: ((longitude + 180) / 360) * 100,
+  y: ((90 - latitude) / 180) * 100
+});
+mapPoints.forEach((point) => {
+  const position = projectMapPoint(Number(point.dataset.lon), Number(point.dataset.lat));
+  point.style.setProperty('--x', `${position.x}%`);
+  point.style.setProperty('--y', `${position.y}%`);
+});
 const layerButtons = document.querySelectorAll('.map-toolbar [data-layer]');
 layerButtons.forEach((button) => button.addEventListener('click', () => {
   layerButtons.forEach((item) => item.classList.remove('active'));
@@ -174,6 +185,14 @@ mapBoard.addEventListener('pointerdown', (event) => {
 });
 
 mapBoard.addEventListener('pointermove', (event) => {
+  const rect = mapBoard.getBoundingClientRect();
+  const projectedX = (event.clientX - rect.left - mapView.x) / mapView.scale;
+  const projectedY = (event.clientY - rect.top - mapView.y) / mapView.scale;
+  const longitude = Math.max(-180, Math.min(180, (projectedX / rect.width) * 360 - 180));
+  const latitude = Math.max(-90, Math.min(90, 90 - (projectedY / rect.height) * 180));
+  const latitudeLabel = `${Math.abs(latitude).toFixed(1)}°${latitude >= 0 ? 'N' : 'S'}`;
+  const longitudeLabel = `${Math.abs(longitude).toFixed(1).padStart(5, '0')}°${longitude >= 0 ? 'E' : 'W'}`;
+  mapCoordinates.value = `${latitudeLabel} · ${longitudeLabel}`;
   if (!dragState || dragState.pointerId !== event.pointerId) return;
   mapView.x = dragState.mapX + event.clientX - dragState.startX;
   mapView.y = dragState.mapY + event.clientY - dragState.startY;
@@ -197,8 +216,8 @@ document.querySelector('#intel-cycle').addEventListener('click', () => {
   document.querySelector('#intel-confidence').textContent = reports[reportIndex];
 });
 
-document.querySelectorAll('.map-point').forEach((point) => point.addEventListener('click', () => {
-  document.querySelectorAll('.map-point').forEach((item) => {
+mapPoints.forEach((point) => point.addEventListener('click', () => {
+  mapPoints.forEach((item) => {
     item.classList.remove('active');
     item.setAttribute('aria-pressed', 'false');
   });
