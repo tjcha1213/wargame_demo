@@ -7,6 +7,60 @@ if (briefingMapSlot && theaterSection) {
   }
 }
 
+const scenarioFileInput = document.querySelector('#scenario-file-input');
+const scenarioDropzone = document.querySelector('#scenario-dropzone');
+const scenarioFileName = document.querySelector('#scenario-file-name');
+const scenarioFileDetail = document.querySelector('#scenario-file-detail');
+const scenarioFileClear = document.querySelector('#scenario-file-clear');
+const scenarioStatus = document.querySelector('#scenario-status');
+const scenarioMaxBytes = 25 * 1024 * 1024;
+const scenarioExtensions = ['pdf', 'doc', 'docx', 'txt', 'md', 'json'];
+
+function formatScenarioFileSize(bytes) {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function setScenarioFile(file) {
+  if (!file) return;
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!scenarioExtensions.includes(extension) || file.size > scenarioMaxBytes) {
+    scenarioDropzone.classList.remove('has-file');
+    scenarioFileName.textContent = file.size > scenarioMaxBytes ? 'File exceeds 25 MB' : 'Unsupported file type';
+    scenarioFileDetail.textContent = 'Choose a PDF, Word, TXT, Markdown, or JSON scenario file.';
+    scenarioFileClear.hidden = true;
+    scenarioFileInput.value = '';
+    return;
+  }
+
+  scenarioDropzone.classList.add('has-file');
+  scenarioFileName.textContent = file.name;
+  scenarioFileDetail.textContent = `${extension.toUpperCase()} scenario package · ${formatScenarioFileSize(file.size)} · Ready for this session`;
+  scenarioFileClear.hidden = false;
+  scenarioStatus.innerHTML = '<span class="status-dot"></span> Scenario file ready';
+}
+
+function clearScenarioFile() {
+  scenarioFileInput.value = '';
+  scenarioDropzone.classList.remove('has-file', 'is-dragging');
+  scenarioFileName.textContent = 'No scenario file inserted';
+  scenarioFileDetail.textContent = 'Drop a file into this bay or select one from your device.';
+  scenarioFileClear.hidden = true;
+  scenarioStatus.innerHTML = '<span class="status-dot"></span> Awaiting scenario file';
+}
+
+scenarioFileInput.addEventListener('change', () => setScenarioFile(scenarioFileInput.files[0]));
+scenarioFileClear.addEventListener('click', clearScenarioFile);
+['dragenter', 'dragover'].forEach((eventName) => scenarioDropzone.addEventListener(eventName, (event) => {
+  event.preventDefault();
+  scenarioDropzone.classList.add('is-dragging');
+}));
+['dragleave', 'drop'].forEach((eventName) => scenarioDropzone.addEventListener(eventName, (event) => {
+  event.preventDefault();
+  scenarioDropzone.classList.remove('is-dragging');
+}));
+scenarioDropzone.addEventListener('drop', (event) => setScenarioFile(event.dataTransfer.files[0]));
+
 const clockDisplay = document.querySelector('#exercise-clock');
 const clockStatus = document.querySelector('#clock-status');
 const clockToggle = document.querySelector('#clock-toggle');
