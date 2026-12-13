@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a09">
+  <meta name="description" content="A cinematic command-room interface for an MIT classroom wargame scenario.">
+  <title>War Room — Wargame Design Prototype</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="War Room home">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span><strong>WAR ROOM</strong><small>Scenario Control System</small></span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#briefing">Briefing</a>
+      <a href="#theater">Theater</a>
+      <a href="#cells">Command Cells</a>
+      <a href="#turns">Turn Cycle</a>
+    </nav>
+    <div class="classification">Academic exercise <b>•</b> Layout prototype</div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">MIT classroom wargame · scenario design shell</p>
+        <h1 id="hero-title"><span>Project:</span> Looking Glass</h1>
+        <p class="hero-deck">A cinematic control surface for briefing players, tracking decisions, and adjudicating a high-stakes strategic exercise.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#briefing">Enter briefing room</a>
+          <button class="button ghost" id="clock-toggle" type="button">Start exercise clock</button>
+        </div>
+        <dl class="scenario-meta">
+          <div><dt>Exercise</dt><dd>Design prototype 01</dd></div>
+          <div><dt>Format</dt><dd>Two-team seminar play</dd></div>
+          <div><dt>Status</dt><dd><span class="status-dot"></span> Awaiting scenario data</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual" aria-label="Stylized overhead command room table">
+        <div class="room-grid"></div>
+        <div class="war-table">
+          <div class="table-map" aria-hidden="true">
+            <span class="route route-a"></span>
+            <span class="route route-b"></span>
+            <i class="plot plot-1"></i><i class="plot plot-2"></i><i class="plot plot-3"></i>
+          </div>
+          <span class="seat seat-1"></span><span class="seat seat-2"></span>
+          <span class="seat seat-3"></span><span class="seat seat-4"></span>
+          <span class="seat seat-5"></span><span class="seat seat-6"></span>
+        </div>
+        <div class="clock-panel">
+          <span>Exercise time</span>
+          <strong id="exercise-clock">00:00:00</strong>
+          <small id="clock-status">STANDBY</small>
+        </div>
+        <p class="visual-caption">Overhead command room / interface study</p>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Exercise status">
+      <span>Exercise control online</span><span>Scenario content is illustrative</span><span>All times local to simulation</span><span>No real-world operational use</span>
+    </section>
+
+    <section class="section briefing" id="briefing">
+      <div class="section-heading">
+        <div><p class="kicker">Opening dossier</p><h2>Situation briefing</h2></div>
+        <p>This layout establishes the shared facts every player receives before private team packets are distributed.</p>
+      </div>
+
+      <div class="briefing-grid">
+        <article class="dossier card-paper">
+          <div class="paper-stamp">Sample copy</div>
+          <p class="memo-line">To: Exercise participants</p>
+          <p class="memo-line">From: Control cell</p>
+          <p class="memo-line">Subject: Initial strategic situation</p>
+          <h3>The world at 0600</h3>
+          <p>A fast-moving regional crisis has brought two coalitions into direct competition. Diplomatic channels remain open, but military postures are changing faster than political leaders can verify intent.</p>
+          <p class="annotation">Replace this paragraph with the team’s approved scenario premise, historical setting, and inciting incident.</p>
+          <div class="objectives">
+            <div><b>01</b><span>Understand the strategic problem</span></div>
+            <div><b>02</b><span>Coordinate political and military instruments</span></div>
+            <div><b>03</b><span>Manage escalation under uncertainty</span></div>
+          </div>
+        </article>
+
+        <aside class="briefing-side">
+          <article class="signal-card">
+            <p class="kicker">Control note 01</p>
+            <h3>Design principle</h3>
+            <p>Public information, private intelligence, and adjudicator truth should remain visually distinct at every stage of play.</p>
+          </article>
+          <article class="readiness-card">
+            <div class="gauge" style="--level: 68%"><span>68</span></div>
+            <div><p class="kicker">Readiness index</p><h3>Elevated</h3><p>Illustrative state for layout testing.</p></div>
+          </article>
+          <article class="quote-card">
+            <blockquote>“The decisive move may be the one your opponent believes you cannot make.”</blockquote>
+            <cite>Exercise-control maxim</cite>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section theater" id="theater">
+      <div class="section-heading inverse">
+        <div><p class="kicker">Common operating picture</p><h2>Theater map</h2></div>
+        <p>Select a location to preview how intelligence, forces, and decision prompts can attach to the map.</p>
+      </div>
+
+      <div class="map-shell">
+        <div class="map-toolbar">
+          <div class="segmented" role="group" aria-label="Map layer">
+            <button class="active" type="button" data-layer="political">Political</button>
+            <button type="button" data-layer="military">Military</button>
+            <button type="button" data-layer="signals">Signals</button>
+          </div>
+          <p><span class="legend allied"></span> Team Atlas <span class="legend rival"></span> Team Vektor <span class="legend unknown"></span> Unconfirmed</p>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-board" id="map-board" data-layer="political">
+            <svg viewBox="0 0 900 520" role="img" aria-labelledby="map-title map-desc">
+              <title id="map-title">Abstract theater map</title>
+              <desc id="map-desc">A fictional region with six selectable strategic locations.</desc>
+              <defs>
+                <pattern id="small-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 L 0 0 0 30" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1"/></pattern>
+              </defs>
+              <rect width="900" height="520" fill="url(#small-grid)"/>
+              <path class="land land-a" d="M34 94 116 36l102 22 59 76 96 23 27 85-43 73-117 29-46 85-102 28-62-79 27-104-38-84z"/>
+              <path class="land land-b" d="m483 50 119 24 72 66 142 17 51 91-37 86-103 16-64 111-124-14-42-89-80-72 31-83-35-81z"/>
+              <path class="border" d="M405 5c-17 88 38 130 9 202-35 87 32 160-2 308"/>
+              <path class="sea-route" d="M105 471C251 377 325 436 447 359s193-173 347-136"/>
+              <path class="air-route" d="M175 180q294-210 526 71"/>
+              <g class="map-labels" aria-hidden="true"><text x="115" y="117">NORTHERN ARC</text><text x="550" y="107">EASTERN BASIN</text><text x="365" y="493">STRAIT OF MERIDIAN</text></g>
+            </svg>
+            <button class="map-point atlas" style="--x:20%;--y:34%" data-name="Northwatch" data-type="Early-warning station" data-note="Radar coverage is intermittent after an unexplained outage." aria-label="Northwatch, early-warning station"><i></i><span>Northwatch</span></button>
+            <button class="map-point atlas" style="--x:34%;--y:67%" data-name="Port Meridian" data-type="Joint logistics hub" data-note="Primary reinforcement route and a visible signal of commitment." aria-label="Port Meridian, joint logistics hub"><i></i><span>Port Meridian</span></button>
+            <button class="map-point unknown" style="--x:48%;--y:45%" data-name="Grey Corridor" data-type="Disputed transit zone" data-note="Reports conflict on which forces crossed the boundary first." aria-label="Grey Corridor, disputed transit zone"><i></i><span>Grey Corridor</span></button>
+            <button class="map-point rival" style="--x:67%;--y:31%" data-name="Vektor Command" data-type="Regional headquarters" data-note="Communications volume has doubled in the last six hours." aria-label="Vektor Command, regional headquarters"><i></i><span>Vektor Command</span></button>
+            <button class="map-point rival" style="--x:76%;--y:64%" data-name="Site K-12" data-type="Strategic facility" data-note="Imagery indicates new activity; purpose remains unconfirmed." aria-label="Site K-12, strategic facility"><i></i><span>Site K-12</span></button>
+            <button class="map-point unknown" style="--x:57%;--y:78%" data-name="Meridian Strait" data-type="Maritime chokepoint" data-note="Commercial traffic is rerouting away from the exercise area." aria-label="Meridian Strait, maritime chokepoint"><i></i><span>Meridian Strait</span></button>
+          </div>
+
+          <aside class="intel-panel" aria-live="polite">
+            <p class="kicker">Selected location</p>
+            <h3 id="intel-name">Grey Corridor</h3>
+            <p class="intel-type" id="intel-type">Disputed transit zone</p>
+            <div class="intel-rule"></div>
+            <p id="intel-note">Reports conflict on which forces crossed the boundary first.</p>
+            <dl><div><dt>Confidence</dt><dd id="intel-confidence">Moderate</dd></div><div><dt>Last update</dt><dd>T−00:20</dd></div><div><dt>Owner</dt><dd>Control cell</dd></div></dl>
+            <button class="text-button" type="button" id="intel-cycle">Cycle intelligence report</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cells" id="cells">
+      <div class="section-heading">
+        <div><p class="kicker">Player architecture</p><h2>Command cells</h2></div>
+        <p>Mirrored team rooms keep the shared interface consistent while preserving distinct objectives, intelligence, and authorities.</p>
+      </div>
+
+      <div class="cell-grid">
+        <article class="team-card atlas-card">
+          <header><span class="team-glyph">A</span><div><p>Coalition cell</p><h3>Team Atlas</h3></div><b>4 seats</b></header>
+          <p class="team-mission">Preserve coalition cohesion while preventing a change to the regional status quo.</p>
+          <ul><li><strong>Political lead</strong><span>Authorities, diplomacy, public position</span></li><li><strong>Defense lead</strong><span>Posture, force protection, military options</span></li><li><strong>Intelligence lead</strong><span>Assessment, collection, warning</span></li><li><strong>Economic lead</strong><span>Sanctions, access, industrial pressure</span></li></ul>
+          <button class="button team-button" type="button" data-packet="Atlas">Preview team packet</button>
+        </article>
+
+        <article class="control-card">
+          <p class="kicker">Adjudication cell</p><h3>Exercise Control</h3>
+          <div class="control-dial"><span>CTRL</span></div>
+          <p>Maintains ground truth, resolves actions, advances time, and introduces events.</p>
+          <dl><div><dt>White cell</dt><dd>2 facilitators</dd></div><div><dt>Decision cadence</dt><dd>20 minutes</dd></div><div><dt>Information policy</dt><dd>Need-to-know</dd></div></dl>
+        </article>
+
+        <article class="team-card vektor-card">
+          <header><span class="team-glyph">V</span><div><p>Regional cell</p><h3>Team Vektor</h3></div><b>4 seats</b></header>
+          <p class="team-mission">Create strategic leverage without triggering a unified external response.</p>
+          <ul><li><strong>Political lead</strong><span>Leadership intent, signaling, negotiations</span></li><li><strong>Defense lead</strong><span>Readiness, deployments, contingency plans</span></li><li><strong>Intelligence lead</strong><span>Denial, deception, foreign assessment</span></li><li><strong>Information lead</strong><span>Narrative, attribution, public response</span></li></ul>
+          <button class="button team-button" type="button" data-packet="Vektor">Preview team packet</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section turns" id="turns">
+      <div class="section-heading inverse">
+        <div><p class="kicker">Exercise rhythm</p><h2>Turn cycle</h2></div>
+        <p>A repeatable cadence makes time pressure legible and gives every decision a clear point of entry.</p>
+      </div>
+      <div class="turn-console">
+        <ol class="turn-track">
+          <li class="active" data-turn="1"><b>01</b><span><strong>Situation update</strong><small>Control presents changes to the common picture.</small></span></li>
+          <li data-turn="2"><b>02</b><span><strong>Team deliberation</strong><small>Cells assess, coordinate, and select actions.</small></span></li>
+          <li data-turn="3"><b>03</b><span><strong>Orders submitted</strong><small>Each team records actions and intended effects.</small></span></li>
+          <li data-turn="4"><b>04</b><span><strong>Adjudication</strong><small>Control resolves interaction and uncertainty.</small></span></li>
+          <li data-turn="5"><b>05</b><span><strong>Consequences</strong><small>The clock advances and the new state appears.</small></span></li>
+        </ol>
+        <aside class="turn-display">
+          <span>Current phase</span><strong id="turn-number">01</strong><h3 id="turn-name">Situation update</h3><p id="turn-copy">Control presents changes to the common picture.</p>
+          <button class="button primary" id="advance-turn" type="button">Advance phase</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section decision-layout">
+      <div class="section-heading">
+        <div><p class="kicker">Decision record</p><h2>Order submission layout</h2></div>
+        <p>This form demonstrates how players can express intent, action, timing, and accepted risk without clutter.</p>
+      </div>
+      <div class="order-card">
+        <div class="order-form">
+          <label>Strategic intent<textarea rows="3" placeholder="What outcome is your team trying to create?"></textarea></label>
+          <div class="form-row"><label>Instrument<select><option>Diplomatic</option><option>Military</option><option>Economic</option><option>Information</option></select></label><label>Execution window<select><option>Immediate</option><option>Within 6 hours</option><option>Within 24 hours</option></select></label></div>
+          <label>Action<textarea rows="4" placeholder="Describe the action, target, scale, and observable posture."></textarea></label>
+          <div class="risk-row"><span>Accepted escalation risk</span><div class="segmented risk" role="group" aria-label="Accepted escalation risk"><button type="button">Low</button><button class="active" type="button">Moderate</button><button type="button">High</button></div></div>
+          <button class="button primary" type="button" id="order-submit">Stage order for control</button>
+        </div>
+        <aside class="order-aside"><p class="kicker">Control checklist</p><h3>Adjudication inputs</h3><ul><li>Is the intended effect clear?</li><li>Does the team have authority?</li><li>What can the opponent observe?</li><li>Which uncertainty requires a draw?</li><li>What second-order effects follow?</li></ul><div class="outcome-box"><span>Outcome state</span><strong id="order-state">Not submitted</strong></div></aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>WAR ROOM</strong><span>Wargame interface prototype</span></div>
+    <p>Original classroom design inspired by mid-century Cold War cinema. No film artwork or trademarks are reproduced.</p>
+    <a href="#top">Return to top</a>
+  </footer>
+
+  <dialog id="packet-dialog">
+    <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+    <p class="kicker">Restricted team material</p><h2 id="packet-title">Team packet</h2>
+    <p>This preview establishes the packet layout: private objectives, leadership guidance, known forces, intelligence gaps, and special authorities.</p>
+    <div class="packet-grid"><div><span>Private objective</span><strong>Insert team-specific victory condition</strong></div><div><span>Special authority</span><strong>Insert one asymmetric capability</strong></div><div><span>Intelligence gap</span><strong>Insert a consequential unknown</strong></div><div><span>Political constraint</span><strong>Insert a cost the team must manage</strong></div></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
