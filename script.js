@@ -1,3 +1,12 @@
+const briefingMapSlot = document.querySelector('#briefing-map-slot');
+const theaterSection = document.querySelector('#theater');
+if (briefingMapSlot && theaterSection) {
+  briefingMapSlot.append(theaterSection);
+  if (window.location.hash === '#theater') {
+    window.requestAnimationFrame(() => theaterSection.scrollIntoView());
+  }
+}
+
 const clockDisplay = document.querySelector('#exercise-clock');
 const clockStatus = document.querySelector('#clock-status');
 const clockToggle = document.querySelector('#clock-toggle');

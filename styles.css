@@ -78,6 +78,7 @@ h1 span { display: block; color: var(--red); font: 700 .18em/1.2 var(--mono); le
 .briefing, .cells, .decision-layout { background: #ded8ca; color: #171612; }
 .briefing .kicker, .cells .kicker, .decision-layout .kicker { color: var(--red-dark); }
 .briefing-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,.65fr); gap: 26px; }.briefing-grid>*,.briefing-side>*,.cell-grid>*,.order-card>*{min-width:0;max-width:100%}
+.briefing-map-slot{margin-top:clamp(60px,8vw,110px)}.briefing-map-slot>.theater{margin:0;padding:clamp(28px,5vw,64px);color:var(--ink);background:#0b0b09;border:1px solid #34332e;box-shadow:0 35px 75px rgb(44 38 29/.28)}.briefing-map-slot .section-heading{margin-bottom:38px}.briefing-map-slot .section-heading h2{font-size:clamp(2.6rem,5vw,5.2rem)}.briefing-map-slot .kicker{color:var(--amber)}
 .card-paper { position: relative; min-height: 600px; padding: clamp(30px, 5vw, 74px); background: #c9c0ac; border: 1px solid #817969; box-shadow: 13px 15px 0 #8f8776; background-image: repeating-linear-gradient(0deg, transparent, transparent 25px, rgb(0 0 0 / .035) 26px); }
 .paper-stamp { position: absolute; right: 35px; top: 35px; padding: 8px 12px; color: #962a20; border: 3px solid #962a20; transform: rotate(4deg); font: 700 13px var(--mono); text-transform: uppercase; }
 .memo-line { margin: 0 0 3px; font: 14px var(--mono); text-transform: uppercase; }
